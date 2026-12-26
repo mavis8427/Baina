@@ -7,7 +7,7 @@
 ## 命令
 
 - `npm install`
-- `npm run build`：把 MQTT.js 内联进 `src/index.html`，生成 `dist/index.html`
+- `npm run build`：把 MQTT.js 和标题字体内联进 `src/index.html`，生成 `dist/index.html`
 - `npm run dev`：本机打开 http://localhost:9001/ ，用本地中转代替公共中转
 - `npm test`：三台模拟设备加一个电脑下完整局。需要 `pip install playwright && playwright install chromium`。只能在 macOS / Linux 上跑（用到 `SIGUSR1`）
 
@@ -75,6 +75,7 @@
 - 其他设备传来的名字等内容一律当文本，用 `esc()` 或 `textContent`，消息先过 `valid()`。
 - 手机 360px 宽不能横向滚动，按钮高度至少 44px。
 - 拼块除颜色外还要有不同花纹，照顾色弱玩家。
+- 页面不从外部网站加载字体等资源（Google 在部分地区很慢或打不开）。标题字体是 `src/title-font.woff2`，只含英文、数字、标点和“百衲怎么玩联机房间本对局赢了平”；标题用到新的汉字时要重新取子集，否则那个字会用系统字体。许可证是 `src/title-font-OFL.txt`，随字体一起保留。
 
 ---
 
@@ -87,7 +88,7 @@ An online patchwork board game for 2–4 players. A purely static single page wi
 ## Commands
 
 - `npm install`
-- `npm run build`: inlines MQTT.js into `src/index.html` and writes `dist/index.html`
+- `npm run build`: inlines MQTT.js and the title font into `src/index.html` and writes `dist/index.html`
 - `npm run dev`: serves http://localhost:9001/ with local relays in place of the public ones
 - `npm test`: three simulated devices plus one bot play a full game. Needs `pip install playwright && playwright install chromium`. Runs only on macOS / Linux (it uses `SIGUSR1`)
 
@@ -155,3 +156,4 @@ Live at https://mavis8427.github.io/Baina/ (GitHub Pages, public repo `mavis8427
 - Treat names and anything else from other devices as plain text: use `esc()` or `textContent`, and pass messages through `valid()` first.
 - No horizontal scrolling at 360px phone width. Buttons are at least 44px tall.
 - Patches differ by pattern as well as colour, for colour-blind players.
+- The page loads no fonts or other assets from outside sites (Google is slow or blocked in some places). The title font is `src/title-font.woff2` and holds only English letters, digits, punctuation and "百衲怎么玩联机房间本对局赢了平". If a heading needs a new Chinese character, make a new subset, or that character falls back to a system font. Its license is `src/title-font-OFL.txt`; keep it with the font.
