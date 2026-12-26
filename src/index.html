@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>百衲拼布棋</title>
-<meta name="description" content="百衲：2–4 人联机拼布棋，打开链接就能玩，不用登录。">
+<title>百衲 Baina · 拼布棋</title>
+<meta name="description" content="百衲：2–4 人联机拼布棋，打开链接就能玩，不用登录。A patchwork board game for 2–4 players online. Open the link and play, no login.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
 <style>
@@ -41,20 +41,23 @@ input{height:46px;width:100%;border:0;border-radius:10px;padding:0 14px;backgrou
 .rooms{display:grid;gap:8px;margin-top:4px}.rooms button{display:flex;justify-content:space-between;gap:10px;text-align:start;align-items:center}
 .rooms b{font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400;font-size:20px}
 .note{font-size:14px;opacity:.9;margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.lang{flex:none}
+body:lang(en){font-family:system-ui,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+:lang(en) .pl span:last-child{font-size:12px}
 @media(max-width:679px){#demo{max-width:250px}#home{gap:16px;padding-top:20px}}
 @media(min-width:680px){#home{grid-template-columns:1fr 1fr;min-height:100%}}
 </style>
 <section id="home">
-  <svg id="demo" role="img" aria-label="一块拼到一半的百衲布，四种花色的碎布角对角相连"></svg>
+  <svg id="demo" role="img" aria-label="一块拼到一半的百衲布，四种花色的碎布角对角相连" data-en-aria-label="A half-finished quilt: patches in four patterns joined corner to corner"></svg>
   <div class="col">
-    <div><h1>百衲</h1><p>从同一个布篮里挑碎布，角对角缝上去。占的格子多、盖住的纽扣多，就赢。2–4 人。</p></div>
-    <label for="nick">你的名字</label>
-    <input id="nick" maxlength="10" autocomplete="nickname" placeholder="例如：小满">
-    <button class="go" id="mk">开一个联机房间</button>
-    <form id="jf" class="row"><input id="jc" aria-label="房间号" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 位房间号"><button class="pale">进入房间</button></form>
-    <button class="pale" id="solo">在这台设备上玩（可加电脑）</button>
-    <button id="how1">怎么玩</button>
-    <p class="note" id="net">联机不用登录。昵称和棋步会加密后经公共中转服务器传送，昵称里请不要写隐私信息。</p>
+    <div><div class="top"><h1 data-en="Baina">百衲</h1><button class="lang"></button></div><p data-en="Pick patches from a shared basket and sew them on corner to corner. Cover the most squares and buttons to win. 2–4 players.">从同一个布篮里挑碎布，角对角缝上去。占的格子多、盖住的纽扣多，就赢。2–4 人。</p></div>
+    <label for="nick" data-en="Your name">你的名字</label>
+    <input id="nick" maxlength="10" autocomplete="nickname" placeholder="例如：小满" data-en-placeholder="e.g. Robin">
+    <button class="go" id="mk" data-en="Open an online room">开一个联机房间</button>
+    <form id="jf" class="row"><input id="jc" aria-label="房间号" data-en-aria-label="Room code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 位房间号" data-en-placeholder="6-letter code"><button class="pale" data-en="Join room">进入房间</button></form>
+    <button class="pale" id="solo" data-en="Play on this device (bots optional)">在这台设备上玩（可加电脑）</button>
+    <button id="how1" data-en="How to play">怎么玩</button>
+    <p class="note" id="net" data-en="No login needed to play online. Names and moves are encrypted and sent through public relay servers, so please keep private details out of your name.">联机不用登录。昵称和棋步会加密后经公共中转服务器传送，昵称里请不要写隐私信息。</p>
   </div>
 </section>
 
@@ -68,13 +71,13 @@ input{height:46px;width:100%;border:0;border-radius:10px;padding:0 14px;backgrou
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
 </style>
 <section id="lobby" hidden>
-  <div class="bar"><button id="lback">返回</button><h2 id="ltitle"></h2><button class="inv" hidden>邀请</button></div>
+  <div class="bar"><button id="lback" data-en="Back">返回</button><h2 id="ltitle"></h2><button class="lang"></button><button class="inv" data-en="Invite" hidden>邀请</button></div>
   <div>
-    <div id="lcode"><div class="code" id="codeTxt"></div><p class="note">点右上角“邀请”，把链接发给朋友；也可以让朋友在首页输入这个房间号。开房间的人请一直开着这个页面。</p></div>
+    <div id="lcode"><div class="code" id="codeTxt"></div><p class="note" data-en="Tap Invite at the top right to send friends the link, or have them type this room code on the home page. Whoever opened the room needs to keep this page open.">点右上角“邀请”，把链接发给朋友；也可以让朋友在首页输入这个房间号。开房间的人请一直开着这个页面。</p></div>
     <div id="seats" style="display:grid;gap:8px"></div>
-    <div id="addbox" style="display:grid;gap:8px"><label for="n2">入座的名字</label><input id="n2" maxlength="10"><div class="row"><button class="pale" id="sit">用这个名字入座</button><button class="pale" id="bot">加一个电脑</button></div><p class="note">一台设备可以坐几个人，轮流操作。</p></div>
-    <div class="row" id="size" role="group" aria-label="棋盘大小"><button data-n="20">大棋盘 20×20</button><button data-n="0"></button></div>
-    <button class="go" id="start">开始</button>
+    <div id="addbox" style="display:grid;gap:8px"><label for="n2" data-en="Name for this seat">入座的名字</label><input id="n2" maxlength="10"><div class="row"><button class="pale" id="sit" data-en="Take a seat">用这个名字入座</button><button class="pale" id="bot" data-en="Add a bot">加一个电脑</button></div><p class="note" data-en="Several people can share one device and take turns.">一台设备可以坐几个人，轮流操作。</p></div>
+    <div class="row" id="size" role="group" aria-label="棋盘大小" data-en-aria-label="Board size"><button data-n="20" data-en="Full 20×20">大棋盘 20×20</button><button data-n="0"></button></div>
+    <button class="go" id="start"></button>
   </div>
 </section>
 
@@ -101,35 +104,37 @@ dialog h2{font-size:32px;margin-bottom:12px}dialog ul{padding-inline-start:1.2em
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;max-width:calc(100vw - 32px);width:max-content;z-index:9}
 </style>
 <section id="game" hidden>
-  <div class="bar"><button id="gback">离开</button><h2 id="gtitle"></h2><button id="how2">规则</button><button class="inv" hidden>邀请</button></div>
+  <div class="bar"><button id="gback" data-en="Leave">离开</button><h2 id="gtitle"></h2><button id="how2" data-en="Rules">规则</button><button class="inv" data-en="Invite" hidden>邀请</button></div>
   <div id="stage">
     <div id="ps"></div>
-    <svg id="bd" tabindex="0" role="application" aria-label="棋盘：拖动移动碎布，方向键微调，R 旋转，F 翻面，回车缝上"></svg>
+    <svg id="bd" tabindex="0" role="application" aria-label="棋盘：拖动移动碎布，方向键微调，R 旋转，F 翻面，回车缝上" data-en-aria-label="Board: drag to move the patch, arrow keys to nudge, R to rotate, F to flip, Enter to sew"></svg>
     <div id="side">
       <p id="msg" aria-live="polite"></p>
       <div id="bk"></div>
-      <div id="act"><button id="rot">旋转</button><button id="flip">翻面</button><button id="hint">提示</button><button class="go" id="ok">缝上</button></div>
-      <button class="go" id="again" hidden>再来一局</button>
+      <div id="act"><button id="rot" data-en="Rotate">旋转</button><button id="flip" data-en="Flip">翻面</button><button id="hint" data-en="Hint">提示</button><button class="go" id="ok" data-en="Sew">缝上</button></div>
+      <button class="go" id="again" data-en="Play again" hidden>再来一局</button>
     </div>
   </div>
 </section>
 
-<dialog id="rules"><h2>怎么玩</h2><ul>
-<li>每人有一个线轴。第一块布必须盖住自己的线轴。</li>
-<li>之后每块布都要和自己的布<b>角碰角</b>，边不能挨边。和别人的布怎么挨都行。</li>
-<li>布篮里有 4 块碎布，大家共用。拿走一块，马上补一块新的，所以也可以抢走对手想要的。</li>
-<li>每人另有 3 块一格的小补丁，用来钻缝或接线。</li>
-<li>没地方缝就自动跳过。谁都缝不了时，布篮最多整篮换两次，还不行就结束。</li>
-<li>每占一格 1 分，每盖住一颗纽扣再加 3 分。</li>
-</ul><p class="note" style="margin-bottom:14px">操作：选一块布，在棋盘上拖动（手指不用按在布上），轻点可直接跳过去。</p><button class="go" id="rx">知道了</button></dialog>
-<dialog id="end"><h2 id="eh"></h2><div id="el"></div><div class="row" style="margin-top:14px"><button class="go" id="e2">再来一局</button><button id="ex">看棋盘</button></div></dialog>
+<dialog id="rules"><div class="top"><h2 data-en="How to play">怎么玩</h2><button class="lang"></button></div><ul>
+<li data-en="Everyone has a spool of thread. Your first patch must cover your own spool.">每人有一个线轴。第一块布必须盖住自己的线轴。</li>
+<li data-en="After that, every patch must touch your own patches <b>corner to corner</b>, never edge to edge. Other players’ patches can touch yours any way.">之后每块布都要和自己的布<b>角碰角</b>，边不能挨边。和别人的布怎么挨都行。</li>
+<li data-en="The basket holds 4 patches that everyone shares. When one is taken, a new one replaces it, so you can also grab the patch a rival wants.">布篮里有 4 块碎布，大家共用。拿走一块，马上补一块新的，所以也可以抢走对手想要的。</li>
+<li data-en="Each player also has 3 tiny one-square patches for squeezing through gaps or linking up.">每人另有 3 块一格的小补丁，用来钻缝或接线。</li>
+<li data-en="If you have nowhere to sew, your turn is skipped. If nobody can sew, the whole basket is swapped, up to twice. If that doesn’t help, the game ends.">没地方缝就自动跳过。谁都缝不了时，布篮最多整篮换两次，还不行就结束。</li>
+<li data-en="Each square you cover scores 1 point. Each button you cover scores 3 more.">每占一格 1 分，每盖住一颗纽扣再加 3 分。</li>
+</ul><p class="note" style="margin-bottom:14px" data-en="Controls: choose a patch, then drag on the board (your finger doesn’t have to be on the patch). Tap to jump straight to a spot.">操作：选一块布，在棋盘上拖动（手指不用按在布上），轻点可直接跳过去。</p><button class="go" id="rx" data-en="Got it">知道了</button></dialog>
+<dialog id="end"><h2 id="eh"></h2><div id="el"></div><div class="row" style="margin-top:14px"><button class="go" id="e2" data-en="Play again">再来一局</button><button id="ex" data-en="View board">看棋盘</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <!-- build:mqtt -->
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CN=['柿子','松石','紫藤','姜黄'],BTN=3;
+/* ---------- language: T(中文, English); static text uses data-en / data-en-<attribute> ---------- */
+let en=false;const T=(zh,e)=>en?e:zh,num=(n,w)=>n+' '+w+(n==1?'':'s');
+const CN=[['柿子','Persimmon'],['松石','Turquoise'],['紫藤','Wisteria'],['姜黄','Turmeric']],BTN=3;
 /* ---------- rules engine: everything is replayed from seed + moves ---------- */
 const SH=['##','###','##/#.','####','##/##','###/.#.','##./.##','###/#..','###/##.','#.#/###','#../#../###','#../##./.##','.#./###/.#.','####/.#..','###/.#./.#.'];
 const parse=s=>s.split('/').flatMap((r,y)=>[...r].flatMap((c,x)=>c=='#'?[[x,y]]:[]));
@@ -201,14 +206,20 @@ const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz'[Math.random()*2
 let me=LS.get('bn-id');if(!me){me=rid(12);LS.set('bn-id',me)}
 let online=false,code='',R=null,S=null,sel=-1,ori=0,gx=0,gy=0,shown='',busy=false,botT=0,ended='';
 $('nick').value=$('n2').value=LS.get('bn-name')||'';
+/* Default names are stored in Chinese and translated on screen, so players in one room can use different languages. */
+const nm=s=>en?s.n.replace(s.b?/^电脑(\d*)$/:/^玩家(\d*)$/,(_,d)=>(s.b?'Bot':'Player')+(d&&' '+d)):s.n;
+function setLang(v){en=v;document.documentElement.lang=en?'en':'zh-CN';document.title=T('百衲拼布棋','Baina patchwork');
+  document.querySelectorAll('[data-en]').forEach(e=>{e.zh??=e.innerHTML;e.innerHTML=T(e.zh,e.dataset.en)});
+  for(const a of['aria-label','placeholder'])document.querySelectorAll(`[data-en-${a}]`).forEach(e=>{const k='zh-'+a;e[k]??=e.getAttribute(a);e.setAttribute(a,T(e[k],e.getAttribute('data-en-'+a)))});
+  document.querySelectorAll('.lang').forEach(b=>{b.textContent=T('English','中文');b.lang=T('en','zh-CN')});update()}
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3600)};
 const show=v=>{for(const i of['home','lobby','game'])$(i).hidden=i!=v};
-const nick=()=>{const n=$('nick').value.trim().slice(0,10)||'玩家';LS.set('bn-name',n);$('n2').value=n;return n};
+const nick=()=>{const n=$('nick').value.trim().slice(0,10)||T('玩家','Player');LS.set('bn-name',n);$('n2').value=n;return n};
 const clone=o=>JSON.parse(JSON.stringify(o)),wait=t=>new Promise(r=>setTimeout(r,t));
-const newR=()=>({host:me,st:'lobby',seats:[{o:me,n:nick(),b:0}],seed:0,g:0,N:20,mv:[],t:Date.now()});
+const newR=()=>({host:me,st:'lobby',seats:[{o:me,n:okName(nick()),b:0}],seed:0,g:0,N:20,mv:[],t:Date.now()});
 const mine=p=>R&&R.seats[p]&&!R.seats[p].b&&R.seats[p].o==me;
 /* Every change is a small operation. In an online room the opener's device applies them all, so two people can't take one seat or turn. */
-const okName=n=>String(n||'玩家').slice(0,12);
+const okName=n=>n=='Player'?'玩家':String(n||'玩家').slice(0,12);
 const OPS={
   add(c,o){if(c.st!='lobby'||c.seats.length>3)return false;const n=okName(o.n);let k=n,i=2;while(c.seats.some(s=>s.n==k))k=n+i++;c.seats.push({o:String(o.o),n:k,b:o.b?1:0})},
   rm(c,o){if(c.st!='lobby'||!c.seats[o.i]||JSON.stringify(c.seats[o.i])!=o.w)return false;c.seats.splice(o.i,1)},
@@ -235,15 +246,15 @@ function applyHost(o){if(R.ack.includes(o.id))return net.pub('s',R);const c=clon
 function mutate(op){op={...op,o:me,id:rid(10)};
   if(!online){const c=clone(R);if(run(c,op)){R=c;LS.set('bn-local',JSON.stringify(R));update()}return Promise.resolve()}
   if(R.host==me){applyHost(op);return Promise.resolve()}
-  return new Promise(res=>{let n=0;const go=()=>{if(n++>5){pend.delete(op.id);toast(net?.up()?'开房间的人好像不在线，请让对方打开页面再试':'网络断了，正在重新连接');res();return}net?.pub('a',op);t=setTimeout(go,2500)};let t;pend.set(op.id,()=>{clearTimeout(t);pend.delete(op.id);res()});go()})}
+  return new Promise(res=>{let n=0;const go=()=>{if(n++>5){pend.delete(op.id);toast(net?.up()?T('开房间的人好像不在线，请让对方打开页面再试','The person who opened the room seems to be offline. Ask them to open the page, then try again.'):T('网络断了，正在重新连接','Connection lost. Reconnecting…'));res();return}net?.pub('a',op);t=setTimeout(go,2500)};let t;pend.set(op.id,()=>{clearTimeout(t);pend.delete(op.id);res()});go()})}
 async function enter(c,mk){leave(true);online=true;code=c;const my=++tok;try{location.hash='r-'+c}catch{}
-  if(mk)R={...mk,v:1,ack:[]};else{let h=null;try{h=JSON.parse(LS.get('bn-host-'+c))}catch{}if(valid(h)&&h.host==me)R=h;else toast('正在进入房间……')}
+  if(mk)R={...mk,v:1,ack:[]};else{let h=null;try{h=JSON.parse(LS.get('bn-host-'+c))}catch{}if(valid(h)&&h.host==me)R=h;else toast(T('正在进入房间……','Joining the room…'))}
   if(R)update();
-  const w=setTimeout(()=>{if(my!=tok)return;if(!net?.up())toast('连不上中转服务器，请换个网络再试');else if(!R)toast('没找到这个房间，请核对房间号，并让开房间的人保持页面打开')},12000);
+  const w=setTimeout(()=>{if(my!=tok)return;if(!net?.up())toast(T('连不上中转服务器，请换个网络再试','Can’t reach the relay servers. Try another network.'));else if(!R)toast(T('没找到这个房间，请核对房间号，并让开房间的人保持页面打开','Room not found. Check the code, and ask whoever opened the room to keep the page open.'))},12000);
   const on=(k,d)=>{if(my!=tok)return;if(k=='up'){if(R?.host==me)net?.pub('s',R);return}
     if(k=='a'){if(R?.host==me&&d&&typeof d.id=='string')applyHost(d);return}
     if(!valid(d)||R&&(d.host!=R.host||d.v<=R.v))return;clearTimeout(w);R=d;for(const i of d.ack||[])pend.get(i)?.();update()};
-  try{const x=await openNet(c,on);if(my!=tok)return x.close();net=x}catch{clearTimeout(w);toast('这里不能联机。请用 https 网址打开这个页面。')}}
+  try{const x=await openNet(c,on);if(my!=tok)return x.close();net=x}catch{clearTimeout(w);toast(T('这里不能联机。请用 https 网址打开这个页面。','Online play doesn’t work here. Open this page from its https address.'))}}
 function leave(stay){tok++;net?.close();net=null;for(const f of[...pend.values()])f();busy=false;clearTimeout(botT);R=S=null;sel=-1;shown=ended='';online=false;code='';if(!stay){try{history.replaceState(null,'',location.pathname)}catch{}show('home')}}
 /* ---------- render ---------- */
 function update(){if(!R)return;document.querySelectorAll('.inv').forEach(b=>b.hidden=!online);clearTimeout(botT);if(R.st=='lobby'){S=null;shown=ended='';if($('end').open)$('end').close();show('lobby');lobby();return}
@@ -253,20 +264,20 @@ function update(){if(!R)return;document.querySelectorAll('.inv').forEach(b=>b.hi
   if(!S.over&&$('end').open)$('end').close();
   paint();if(S.over){if(ended!=R.g+code){ended=R.g+code;finish()}return}
   if(R.seats[S.turn].b&&(!online||R.host==me)){const at=key;botT=setTimeout(()=>{const m=best(S,S.turn);if(m)send(m,at)},850)}}
-function lobby(){const host=R.host==me;$('ltitle').textContent=online?'联机房间':'本机对局';$('lcode').hidden=!online;$('codeTxt').textContent=code.toUpperCase();
-  $('seats').innerHTML=[0,1,2,3].map(i=>{const s=R.seats[i];return s?`<div class="seat"><svg viewBox="0 0 20 20"><rect width="20" height="20" fill="url(#p${i})"/></svg><span>${esc(s.n)}<small>${CN[i]}${s.b?'，电脑':s.o==me?'，这台设备':''}</small></span>${s.o==me||host?`<button data-rm="${i}">移走</button>`:''}</div>`:`<div class="seat empty"><span>空位</span></div>`}).join('');
-  document.querySelectorAll('#size button').forEach(b=>{const on=(R.N==20)==(b.dataset.n=='20');b.classList.toggle('pale',on);b.setAttribute('aria-pressed',on);if(b.dataset.n=='0'){const k=small(Math.max(2,R.seats.length));b.textContent=`快局 ${k}×${k}`}});
-  $('addbox').hidden=R.seats.length>3;$('start').disabled=R.seats.length<2;$('start').textContent=R.seats.length<2?'至少两人才能开始':`开始（${R.seats.length} 人）`}
+function lobby(){const host=R.host==me;$('ltitle').textContent=online?T('联机房间','Online room'):T('本机对局','On this device');$('lcode').hidden=!online;$('codeTxt').textContent=code.toUpperCase();
+  $('seats').innerHTML=[0,1,2,3].map(i=>{const s=R.seats[i];return s?`<div class="seat"><svg viewBox="0 0 20 20"><rect width="20" height="20" fill="url(#p${i})"/></svg><span>${esc(nm(s))}<small>${T(...CN[i])}${s.b?T('，电脑',', bot'):s.o==me?T('，这台设备',', this device'):''}</small></span>${s.o==me||host?`<button data-rm="${i}">${T('移走','Remove')}</button>`:''}</div>`:`<div class="seat empty"><span>${T('空位','Empty seat')}</span></div>`}).join('');
+  document.querySelectorAll('#size button').forEach(b=>{const on=(R.N==20)==(b.dataset.n=='20');b.classList.toggle('pale',on);b.setAttribute('aria-pressed',on);if(b.dataset.n=='0'){const k=small(Math.max(2,R.seats.length));b.textContent=`${T('快局','Quick')} ${k}×${k}`}});
+  $('addbox').hidden=R.seats.length>3;$('start').disabled=R.seats.length<2;$('start').textContent=R.seats.length<2?T('至少两人才能开始','Needs at least 2 players'):T(`开始（${R.seats.length} 人）`,`Start (${R.seats.length} players)`)}
 function paint(anim=true){const p=S.turn,my=!S.over&&mine(p);
-  $('gtitle').textContent=online?'房间 '+code.toUpperCase():'百衲';
-  $('ps').innerHTML=R.seats.map((s,i)=>{const c=score(S,i);return`<div class="pl${!S.over&&i==p?' on':''}"><i style="background:var(--c${i})"></i><span>${esc(s.n)}</span><b>${c.t}</b><span>纽扣 ${c.b}</span></div>`}).join('');
+  $('gtitle').textContent=online?T('房间 ','')+code.toUpperCase():T('百衲','Baina');
+  $('ps').innerHTML=R.seats.map((s,i)=>{const c=score(S,i);return`<div class="pl${!S.over&&i==p?' on':''}"><i style="background:var(--c${i})"></i><span>${esc(nm(s))}</span><b>${c.t}</b><span>${T('纽扣 '+c.b,num(c.b,'button'))}</span></div>`}).join('');
   $('bd').innerHTML=boardSVG(S,{me:my?p:-1,anim})+'<g id="gh"></g>';
-  const sk=S.skipped.length?S.skipped.map(i=>R.seats[i].n).join('、')+' 无处可缝，跳过。':'';
-  $('msg').textContent=S.over?'这块百衲布缝好了':sk+(my?(S.started[p]?`${R.seats[p].n}，选一块布`:`${R.seats[p].n}，第一块要盖住线轴`):`等 ${R.seats[p].n} 落布`);
-  document.title=my&&online?'轮到你了 · 百衲拼布棋':'百衲拼布棋';
+  const who1=nm(R.seats[p]),sk=S.skipped.length?S.skipped.map(i=>nm(R.seats[i])).join(T('、',', '))+T(' 无处可缝，跳过。',' had nowhere to sew. '):'';
+  $('msg').textContent=S.over?T('这块百衲布缝好了','The quilt is finished'):sk+(my?(S.started[p]?T(`${who1}，选一块布`,`${who1}, choose a patch`):T(`${who1}，第一块要盖住线轴`,`${who1}, cover your spool first`)):T(`等 ${who1} 落布`,`Waiting for ${who1}`));
+  document.title=my&&online?T('轮到你了 · 百衲拼布棋','Your turn · Baina patchwork'):T('百衲拼布棋','Baina patchwork');
   $('bk').innerHTML=[0,1,2,3,4].map(s=>{const k=pieceOf(S,s),c=OR[k][0],w=Math.max(...c.map(a=>a[0]))+1,h=Math.max(...c.map(a=>a[1]))+1,B=Math.max(w,h,3.4)*10+2;
     const who=my?p:R.seats.findIndex(q=>!q.b&&q.o==me),left=who>=0?S.scr[who]:3,off=!my||busy||!can(S,p,[s]);
-    return`<button data-s="${s}" ${off?'disabled':''} aria-label="${s==4?'一格小补丁，剩 '+left+' 块':c.length+' 格碎布'}"><svg viewBox="${(w*10-B)/2} ${(h*10-B)/2} ${B} ${B}">${patch(c,my?`url(#p${p})`:'url(#pn)')}</svg>${s==4?`<small>×${left}</small>`:''}</button>`}).join('');
+    return`<button data-s="${s}" ${off?'disabled':''} aria-label="${s==4?T('一格小补丁，剩 '+left+' 块','One-square patch, '+left+' left'):T(c.length+' 格碎布',c.length+'-square patch')}"><svg viewBox="${(w*10-B)/2} ${(h*10-B)/2} ${B} ${B}">${patch(c,my?`url(#p${p})`:'url(#pn)')}</svg>${s==4?`<small>×${left}</small>`:''}</button>`}).join('');
   $('act').hidden=S.over;$('again').hidden=!S.over;$('bk').hidden=S.over;ghost()}
 function ghost(){const g=$('gh');if(!g)return;const on=S&&!S.over&&mine(S.turn)&&sel>=0;
   document.querySelectorAll('#bk button').forEach(b=>b.classList.toggle('sel',on&&+b.dataset.s==sel));
@@ -283,8 +294,8 @@ const rot=()=>spin((ori&4)|((ori+1)&3)),flip=()=>spin((ori^4)&4|(4-(ori&3))&3);
 async function send(m,at){if(busy)return;busy=true;$('ok').disabled=true;await mutate({k:'mv',m,at});busy=false;if(S&&R?.st=='play')paint(false)}
 const commit=()=>{if(sel<0||$('ok').disabled)return;const m=[sel,ori,gx,gy];sel=-1;send(m,shown)};
 const again=()=>{$('end').close();mutate({k:'again',g:R.g})};
-function finish(){const l=R.seats.map((s,i)=>({...score(S,i),n:s.n,i})).sort((a,b)=>b.t-a.t||b.b-a.b),w=l.filter(a=>a.t==l[0].t&&a.b==l[0].b);
-  $('eh').textContent=w.length>1?'平局':w[0].n+' 赢了';$('el').innerHTML=l.map(a=>`<div class="rank"><svg width="20" height="20"><rect width="20" height="20" rx="4" fill="url(#p${a.i})"/></svg><span>${esc(a.n)}<br><small>${a.c} 格，${a.b} 颗纽扣</small></span><b>${a.t}</b></div>`).join('');$('end').showModal()}
+function finish(){const l=R.seats.map((s,i)=>({...score(S,i),n:nm(s),i})).sort((a,b)=>b.t-a.t||b.b-a.b),w=l.filter(a=>a.t==l[0].t&&a.b==l[0].b);
+  $('eh').textContent=w.length>1?T('平局','Tie game'):w[0].n+T(' 赢了',' wins');$('el').innerHTML=l.map(a=>`<div class="rank"><svg width="20" height="20"><rect width="20" height="20" rx="4" fill="url(#p${a.i})"/></svg><span>${esc(a.n)}<br><small>${T(`${a.c} 格，${a.b} 颗纽扣`,num(a.c,'square')+', '+num(a.b,'button'))}</small></span><b>${a.t}</b></div>`).join('');$('end').showModal()}
 /* ---------- input ---------- */
 let dr=null;const pt=e=>{const r=$('bd').getBoundingClientRect();return[(e.clientX-r.left)/r.width*S.N,(e.clientY-r.top)/r.height*S.N]};
 $('bd').addEventListener('pointerdown',e=>{if(sel<0||!S)return;$('bd').setPointerCapture(e.pointerId);dr={p:pt(e),gx,gy,m:0}});
@@ -298,18 +309,20 @@ $('again').onclick=$('e2').onclick=again;$('ex').onclick=()=>$('end').close();
 $('how1').onclick=$('how2').onclick=()=>$('rules').showModal();$('rx').onclick=()=>$('rules').close();
 $('lback').onclick=$('gback').onclick=()=>leave();
 $('mk').onclick=()=>enter(rid(6),newR());
-$('jf').onsubmit=e=>{e.preventDefault();const c=$('jc').value.trim().toLowerCase();if(!/^[a-z]{6}$/.test(c)){toast('房间号是 6 个字母');return}nick();enter(c)};
+$('jf').onsubmit=e=>{e.preventDefault();const c=$('jc').value.trim().toLowerCase();if(!/^[a-z]{6}$/.test(c)){toast(T('房间号是 6 个字母','A room code is 6 letters'));return}nick();enter(c)};
 document.querySelectorAll('.inv').forEach(b=>b.onclick=async()=>{const url=location.href.split('#')[0]+'#r-'+code;
-  if(navigator.share){try{await navigator.share({title:'百衲拼布棋',text:'来玩百衲！房间号 '+code.toUpperCase(),url})}catch{}return}
-  try{await navigator.clipboard.writeText(url);toast('邀请链接已复制')}catch{toast('把房间号告诉朋友：'+code.toUpperCase())}});
+  if(navigator.share){try{await navigator.share({title:T('百衲拼布棋','Baina patchwork'),text:T('来玩百衲！房间号 ','Come play Baina! Room code ')+code.toUpperCase(),url})}catch{}return}
+  try{await navigator.clipboard.writeText(url);toast(T('邀请链接已复制','Invite link copied'))}catch{toast(T('把房间号告诉朋友：','Tell your friends the room code: ')+code.toUpperCase())}});
 $('solo').onclick=()=>{leave(true);let o=null;try{o=JSON.parse(LS.get('bn-local'))}catch{}
-  if(o?.st=='play'&&!replay(o).over){R=o;R.host=me;R.seats.forEach(s=>s.o=me);toast('接着上次没下完的一局')}else{R=newR();R.seats.push({o:me,n:'电脑',b:1})}update()};
+  if(o?.st=='play'&&!replay(o).over){R=o;R.host=me;R.seats.forEach(s=>s.o=me);toast(T('接着上次没下完的一局','Picking up your unfinished game'))}else{R=newR();R.seats.push({o:me,n:'电脑',b:1})}update()};
 $('seats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.rm,w=JSON.stringify(R.seats[i]);mutate({k:'rm',i,w})};
 const add=(n,b)=>mutate({k:'add',n,b});
 $('size').onclick=e=>{const b=e.target.closest('button');if(b)mutate({k:'size',n:+b.dataset.n})};
-$('sit').onclick=()=>add($('n2').value.trim().slice(0,10)||'玩家',0);$('bot').onclick=()=>add('电脑',1);
+$('sit').onclick=()=>add($('n2').value.trim().slice(0,10)||T('玩家','Player'),0);$('bot').onclick=()=>add('电脑',1);
 $('start').onclick=()=>mutate({k:'start'});
 /* ---------- home ---------- */
+const lg=LS.get('bn-lang');setLang(lg?lg=='en':!/^zh/i.test(navigator.language));
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{LS.set('bn-lang',en?'zh':'en');setLang(!en)});
 {const D=fresh(4,20,0);for(let i=0;i<26&&!D.over;i++)play(D,best(D,D.turn));$('demo').setAttribute('viewBox','0 0 160 160');$('demo').innerHTML=boardSVG(D)}
 const go=()=>{const h=/^#r-([a-z]{6})$/.exec(location.hash);if(h&&h[1]!=code)enter(h[1])};
 addEventListener('hashchange',go);go();
