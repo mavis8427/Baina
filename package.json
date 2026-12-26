@@ -1,0 +1,13 @@
+{
+  "name": "baina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && node test/local-relays.mjs",
+    "test": "npm run build && python3 test/e2e.py"
+  },
+  "dependencies": { "mqtt": "5.18.1" },
+  "devDependencies": { "aedes": "2.2.1", "ws": "^8.0.0" }
+}
